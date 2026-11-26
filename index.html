@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moss Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- CALCULATOR -->
+    <div class="calculator">
+
+        <div class="header">
+            <div class="brand">MOSS.</div>
+            <div class="model">
+                POCKET SERIES / 01<br>
+                EST. 1984
+            </div>
+        </div>
+
+        <div class="display" id="calculatorDisplay">
+            <div class="display-label">SOLAR / LCD DISPLAY</div>
+            <div class="previous" id="previous"></div>
+            <div class="current" id="current">0</div>
+        </div>
+
+        <div class="keys">
+            <button class="function" data-action="clear">AC</button>
+            <button class="function" data-action="sign">+/−</button>
+            <button class="function" data-action="percent">%</button>
+            <button class="operator" data-operator="/">÷</button>
+
+            <button data-number="7">7</button>
+            <button data-number="8">8</button>
+            <button data-number="9">9</button>
+            <button class="operator" data-operator="*">×</button>
+
+            <button data-number="4">4</button>
+            <button data-number="5">5</button>
+            <button data-number="6">6</button>
+            <button class="operator" data-operator="-">−</button>
+
+            <button data-number="1">1</button>
+            <button data-number="2">2</button>
+            <button data-number="3">3</button>
+            <button class="operator" data-operator="+">+</button>
+
+            <button class="function" data-action="backspace">⌫</button>
+            <button class="zero" data-number="0">0</button>
+            <button data-action="decimal">.</button>
+            <button class="equals" data-action="equals">=</button>
+
+            <button class="game-start" id="startGame">START</button>
+        </div>
+
+        <div class="footer">
+            <span>NO. 0001</span>
+            <span>GREEN EDITION</span>
+        </div>
+    </div>
+
+    <!-- SNAKE GAME -->
+    <div class="game-panel">
+
+        <div class="game-header">
+            <div>
+                <h2>SNAKE.EXE</h2>
+                <span>POCKET ARCADE</span>
+            </div>
+            <div class="score-box timer-box" id="timerBox">
+    TIME LEFT
+    <strong id="appleTimer">10.0</strong>
+</div>
+        </div>
+
+        <div class="target-box">
+            <span>YOUR TARGET NUMBER</span>
+            <strong id="target">---</strong>
+        </div>
+
+        <div class="game-board">
+            <canvas id="gameCanvas" width="300" height="300"></canvas>
+
+            <div class="game-overlay" id="gameOverlay">
+                <div id="overlayText">PRESS START</div>
+            </div>
+        </div>
+
+        <div class="game-info">
+            <span>APPLE: <strong id="appleCount">0</strong></span>
+            <span>STATUS: <strong id="gameStatus">IDLE</strong></span>
+        </div>
+
+        <div class="game-instructions">
+            USE CALCULATOR KEYS TO MOVE
+            <div class="direction-guide">
+                <span>8 = UP</span>
+                <span>4 = LEFT</span>
+                <span>2 = DOWN</span>
+                <span>6 = RIGHT</span>
+            </div>
+            <p>Calculate the target number and press = to win.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

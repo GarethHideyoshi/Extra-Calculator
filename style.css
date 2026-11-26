@@ -1,0 +1,421 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(
+        ellipse at center,
+        #496c43 0%,
+        #243f2b 65%,
+        #172c20 100%
+    );
+    font-family: 'DM Mono', monospace;
+    padding: 25px;
+}
+
+.app {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 22px;
+    width: 100%;
+    max-width: 790px;
+}
+
+/* CALCULATOR */
+
+.calculator {
+    width: 360px;
+    flex-shrink: 0;
+    padding: 25px;
+    background: #31563a;
+    border: 3px solid #1d3927;
+    border-radius: 22px;
+    box-shadow:
+        0 12px 0 #192f20,
+        0 20px 35px #102017aa,
+        inset 2px 2px 3px #77936a55;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #c4d6a4;
+    margin-bottom: 20px;
+}
+
+.brand {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+}
+
+.model {
+    font-size: 9px;
+    text-align: right;
+    line-height: 1.6;
+}
+
+.display {
+    min-height: 115px;
+    padding: 15px;
+    margin-bottom: 22px;
+    background: #b7c99a;
+    border: 5px solid #203c29;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #54764a #9bad7e;
+}
+
+
+.display::-webkit-scrollbar {
+    display: none; /* Chrome, Edge, Safari */
+
+}
+
+.display::-webkit-scrollbar-track {
+    background: #9bad7e;
+    border-radius: 10px;
+}
+
+.display::-webkit-scrollbar-thumb {
+    background: #54764a;
+    border-radius: 10px;
+}
+
+.display-label {
+    color: #526b42;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.previous {
+    color: #71815c;
+    font-size: 14px;
+    min-height: 18px;
+    text-align: right;
+}
+
+.current {
+    color: #243d29;
+    font-size: clamp(28px, 8vw, 39px);
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+    min-width: max-content;
+    margin-left: auto;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
+}
+
+button {
+    min-height: 62px;
+    border: 2px solid #1b3926;
+    border-radius: 10px;
+    background: #54764a;
+    color: #e1e9cb;
+    font-family: 'DM Mono', monospace;
+    font-size: 21px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #1b3524;
+    transition: .08s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    background: #648857;
+}
+
+button:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+button.function {
+    background: #78905b;
+}
+
+button.operator {
+    background: #a1aa69;
+    color: #263c27;
+    font-size: 24px;
+}
+
+button.equals {
+    background: #c0c88b;
+    color: #263c27;
+}
+
+button.zero {
+    grid-column: span 2;
+}
+
+button.game-start {
+    grid-column: span 4;
+    min-height: 42px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    background: #263e2b;
+    color: #c0c88b;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    color: #b7c99a;
+    opacity: .7;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 23px;
+}
+
+/* GAME PANEL */
+
+.game-panel {
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    padding: 22px;
+    background: #31563a;
+    border: 3px solid #1d3927;
+    border-radius: 22px;
+    box-shadow:
+        0 12px 0 #192f20,
+        0 20px 35px #102017aa;
+    color: #c4d6a4;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.game-header h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.game-header span {
+    font-size: 9px;
+    opacity: .7;
+}
+
+.score-box {
+    text-align: right;
+    font-size: 10px;
+}
+
+.score-box strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+.target-box {
+    background: #b7c99a;
+    color: #526b42;
+    padding: 12px;
+    border: 4px solid #203c29;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.target-box span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.target-box strong {
+    display: block;
+    font-size: 27px;
+    color: #243d29;
+    margin-top: 8px;
+}
+
+.game-board {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: #b7c99a;
+    border: 5px solid #203c29;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #203c29aa;
+    color: #e1e9cb;
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    line-height: 2;
+    padding: 20px;
+}
+
+.game-overlay.hidden {
+    display: none;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-top: 17px;
+}
+
+.game-info strong {
+    color: #e1e9cb;
+}
+
+.game-instructions {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 2;
+    color: #c4d6a4;
+}
+
+.direction-guide {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.direction-guide span {
+    background: #243f2b;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.game-instructions p {
+    margin-top: 12px;
+    opacity: .75;
+}
+
+.current.warning {
+    color: #ff3333;
+    animation: warningFlash 0.5s infinite alternate;
+}
+
+.timer-box {
+    transition: color 0.2s, background 0.2s;
+}
+
+.timer-box strong {
+    display: block;
+    transition: color 0.2s;
+}
+
+/* Plenty of time */
+.timer-box.safe strong {
+    color: #203c29;
+}
+
+/* Warning */
+.timer-box.warning strong {
+    color: #c58b22;
+}
+
+/* Critical */
+.timer-box.danger strong {
+    color: #e04427;
+}
+
+/* Almost out of time */
+.timer-box.critical strong {
+    color: #ff0000;
+    animation: timerAgitated 0.15s infinite alternate;
+}
+
+
+
+@keyframes timerAgitated {
+    from {
+        transform: translateX(-2px) rotate(-1deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(2px) rotate(1deg);
+        opacity: 0.55;
+    }
+}
+
+@keyframes warningFlash {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.4;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 720px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .app {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .calculator,
+    .game-panel {
+        width: 100%;
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 380px) {
+    .calculator,
+    .game-panel {
+        padding: 18px;
+    }
+
+    button {
+        min-height: 56px;
+    }
+
+    .keys {
+        gap: 9px;
+    }
+}
